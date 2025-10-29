@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* AgriSense AI Design System - Agriculture-inspired palette */
+    --background: 120 20% 98%;
+    --foreground: 140 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 140 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 140 30% 15%;
+
+    /* Fertile Green - Main brand color */
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 142 60% 50%;
+
+    /* Sun Yellow - Energy and alerts */
+    --secondary: 38 92% 50%;
+    --secondary-foreground: 30 20% 20%;
+
+    /* Soft neutrals */
+    --muted: 120 10% 95%;
+    --muted-foreground: 140 10% 45%;
+
+    /* Sky Blue - Water theme */
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 120 15% 88%;
+    --input: 120 15% 88%;
+    --ring: 142 76% 36%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 60% 50%));
+    --gradient-warm: linear-gradient(135deg, hsl(38 92% 50%), hsl(30 60% 35%));
+    --gradient-sky: linear-gradient(180deg, hsl(199 89% 60%), hsl(199 89% 48%));
+
+    /* Shadows */
+    --shadow-soft: 0 2px 8px hsl(140 30% 15% / 0.08);
+    --shadow-medium: 0 4px 16px hsl(140 30% 15% / 0.12);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 140 30% 8%;
+    --foreground: 120 20% 95%;
+
+    --card: 140 25% 12%;
+    --card-foreground: 120 20% 95%;
+
+    --popover: 140 25% 12%;
+    --popover-foreground: 120 20% 95%;
+
+    --primary: 142 60% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 142 76% 36%;
+
+    --secondary: 38 92% 50%;
+    --secondary-foreground: 30 20% 20%;
+
+    --muted: 140 20% 18%;
+    --muted-foreground: 120 10% 65%;
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 140 20% 20%;
+    --input: 140 20% 20%;
+    --ring: 142 60% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
