@@ -1,7 +1,8 @@
 import { useState, useRef } from "react";
-import { Camera, Upload, Loader2, CheckCircle2, AlertCircle, X } from "lucide-react";
+import { Camera, Upload, Loader2, CheckCircle2, AlertCircle, X, ScanLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { Camera as CameraPro } from "react-camera-pro";
 import { useEffect } from "react"; // Added useEffect import
@@ -305,20 +306,22 @@ export function PlantDiagnostic({ language }: PlantDiagnosticProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/10 via-accent/10 to-secondary/10 p-4 space-y-6">
+    <div className="p-4 space-y-6 animate-in fade-in duration-500 max-w-4xl mx-auto">
       {/* Header */}
-      <div className="text-center mb-8 pt-4">
-        <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-primary to-accent rounded-full mb-4 shadow-lg">
-          <Camera className="h-8 w-8 text-white" />
+      <div className="text-center mt-4 mb-8">
+        <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-senegal rounded-full mb-4 shadow-[0_0_20px_rgba(22,101,52,0.4)] relative">
+          <div className="absolute inset-1 bg-[#fdfbf7] dark:bg-[#0a1a12] rounded-full flex items-center justify-center">
+            <Camera className="h-8 w-8 text-primary" />
+          </div>
         </div>
-        <h1 className="text-3xl font-bold text-foreground mb-2 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">{t.title}</h1>
-        <p className="text-base text-muted-foreground max-w-md mx-auto">{t.subtitle}</p>
+        <h1 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-senegal mb-2">{t.title}</h1>
+        <p className="text-sm font-medium text-muted-foreground">{t.subtitle}</p>
       </div>
 
       {/* Camera Interface */}
       {cameraOpen && (
-        <Card className="p-6 mb-6 shadow-2xl border-0 bg-white/95 backdrop-blur-sm">
-          <div className="relative rounded-xl overflow-hidden shadow-2xl">
+        <Card className="glass-card p-6 mb-6">
+          <div className="relative rounded-2xl overflow-hidden shadow-2xl ring-4 ring-primary/20">
             <CameraPro
               ref={cameraRef}
               aspectRatio={16 / 9}
@@ -330,25 +333,23 @@ export function PlantDiagnostic({ language }: PlantDiagnosticProps) {
                 canvas: "Erreur canvas"
               }}
             />
-            <div className="absolute inset-0 pointer-events-none">
-              <div className="absolute top-4 left-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm font-medium">
-                📷 Caméra active
-              </div>
+            <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+            <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 border border-white/10">
+              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+              Caméra active
             </div>
-            <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex gap-4">
+            <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex gap-4 w-full px-6 justify-center">
               <Button
                 onClick={takePhoto}
-                className="bg-white text-black hover:bg-gray-100 shadow-lg hover:shadow-xl transition-all duration-200 rounded-full px-6 py-3"
-                size="lg"
+                className="bg-primary hover:bg-primary-light text-white shadow-[0_0_20px_rgba(22,101,52,0.5)] transition-all duration-300 rounded-full px-8 py-6 text-lg font-bold flex-1 max-w-[200px]"
               >
                 <Camera className="h-6 w-6 mr-2" />
-                📸 Capturer
+                Capturer
               </Button>
               <Button
                 onClick={stopCamera}
                 variant="outline"
-                className="bg-red-500/90 text-white border-red-400 hover:bg-red-600 shadow-lg hover:shadow-xl transition-all duration-200 rounded-full px-6 py-3"
-                size="lg"
+                className="bg-black/50 backdrop-blur-md text-white border-white/20 hover:bg-black/70 hover:text-white shadow-lg transition-all duration-300 rounded-full px-8 py-6 text-lg font-bold flex-1 max-w-[200px]"
               >
                 <X className="h-6 w-6 mr-2" />
                 Annuler
@@ -360,46 +361,44 @@ export function PlantDiagnostic({ language }: PlantDiagnosticProps) {
 
       {/* Captured Image Preview */}
       {capturedImage && !analyzing && !result && (
-        <Card className="p-6 mb-6 shadow-xl border-0 bg-white/95 backdrop-blur-sm max-w-lg mx-auto">
+        <Card className="glass-card p-6 mb-6 mx-auto">
           <div className="text-center space-y-6">
             <div>
-              <h3 className="text-2xl font-bold text-foreground mb-2">Photo capturée</h3>
-              <p className="text-muted-foreground">Vérifiez l'image avant l'analyse</p>
+              <h3 className="text-2xl font-black text-foreground mb-1">Image prête !</h3>
+              <p className="text-sm font-medium text-muted-foreground">Notre IA va analyser cette culture</p>
             </div>
-            <div className="relative">
+            <div className="relative max-w-sm mx-auto">
               <img
                 src={capturedImage}
                 alt="Image capturée"
-                className="w-full rounded-xl shadow-2xl border-4 border-white"
+                className="w-full rounded-2xl shadow-xl ring-4 ring-primary/20 object-cover aspect-[4/3]"
               />
-              <div className="absolute -top-2 -right-2 bg-green-500 text-white rounded-full p-2 shadow-lg">
-                <CheckCircle2 className="h-5 w-5" />
+              <div className="absolute -top-3 -right-3 bg-secondary text-secondary-foreground rounded-full p-2 shadow-lg animate-bounce">
+                <CheckCircle2 className="h-6 w-6" />
               </div>
             </div>
-            <div className="flex gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
               <Button
                 onClick={() => {
-                  // Convert base64 to blob for analysis
                   fetch(capturedImage)
                     .then(res => res.blob())
                     .then(blob => handleAnalysis('camera', blob))
                     .catch(error => {
-                      console.error('Error converting photo to blob:', error);
-                      toast.error("Erreur lors de l'analyse de l'image");
+                      toast.error("Erreur d'analyse");
                     });
                 }}
-                className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-white shadow-lg hover:shadow-xl transition-all duration-200 px-8 py-3 rounded-full"
+                className="bg-gradient-senegal text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 px-8 py-6 rounded-full font-bold text-lg"
               >
-                <CheckCircle2 className="h-5 w-5 mr-2" />
-                Analyser l'image
+                <CheckCircle2 className="h-6 w-6 mr-2" />
+                Lancer l'analyse IA
               </Button>
               <Button
                 onClick={() => setCapturedImage(null)}
                 variant="outline"
-                className="border-2 border-gray-300 hover:border-gray-400 shadow-lg hover:shadow-xl transition-all duration-200 px-8 py-3 rounded-full"
+                className="bg-white/50 dark:bg-black/50 backdrop-blur-md border-2 border-foreground/10 hover:bg-foreground/5 shadow-sm transition-all duration-300 px-8 py-6 rounded-full font-bold text-lg"
               >
-                <X className="h-5 w-5 mr-2" />
-                Reprendre
+                <X className="h-6 w-6 mr-2" />
+                Recommencer
               </Button>
             </div>
           </div>
@@ -408,27 +407,27 @@ export function PlantDiagnostic({ language }: PlantDiagnosticProps) {
 
       {/* Action Buttons */}
       {!analyzing && !result && !cameraOpen && !capturedImage && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
-          <Card className="p-6 hover:shadow-xl transition-all duration-300 cursor-pointer border-2 hover:border-green-300 group" onClick={startCamera}>
-            <div className="text-center space-y-4">
-              <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-primary to-accent rounded-full shadow-lg group-hover:scale-110 transition-transform duration-300">
-                <Camera className="h-10 w-10 text-white" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+          <Card className="glass-card p-8 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(22,101,52,0.2)] transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-primary/50 group" onClick={startCamera}>
+            <div className="text-center space-y-6">
+              <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-primary to-primary-light rounded-[2rem] shadow-[0_10px_20px_rgba(22,101,52,0.3)] group-hover:-translate-y-2 transition-transform duration-300 rotate-3 group-hover:rotate-0">
+                <Camera className="h-12 w-12 text-white" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-foreground mb-1">{t.takePhoto}</h3>
-                <p className="text-sm text-muted-foreground">Utilisez votre caméra pour capturer une photo en direct</p>
+                <h3 className="text-2xl font-black text-foreground mb-2">{t.takePhoto}</h3>
+                <p className="text-sm font-medium text-muted-foreground">Scannez directement votre plante sur le champ avec votre caméra</p>
               </div>
             </div>
           </Card>
 
-          <Card className="p-6 hover:shadow-xl transition-all duration-300 cursor-pointer border-2 hover:border-blue-300 group" onClick={() => fileInputRef.current?.click()}>
-            <div className="text-center space-y-4">
-              <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-accent to-secondary rounded-full shadow-lg group-hover:scale-110 transition-transform duration-300">
-                <Upload className="h-10 w-10 text-white" />
+          <Card className="glass-card p-8 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(245,158,11,0.2)] transition-all duration-300 cursor-pointer border-2 border-transparent hover:border-secondary/50 group" onClick={() => fileInputRef.current?.click()}>
+            <div className="text-center space-y-6">
+              <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-secondary to-yellow-600 rounded-[2rem] shadow-[0_10px_20px_rgba(245,158,11,0.3)] group-hover:-translate-y-2 transition-transform duration-300 -rotate-3 group-hover:rotate-0">
+                <Upload className="h-12 w-12 text-white" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-foreground mb-1">{t.uploadImage}</h3>
-                <p className="text-sm text-muted-foreground">Sélectionnez une image depuis votre galerie</p>
+                <h3 className="text-2xl font-black text-foreground mb-2">{t.uploadImage}</h3>
+                <p className="text-sm font-medium text-muted-foreground">Importez une photo déjà prise depuis la galerie de votre téléphone</p>
               </div>
             </div>
           </Card>
@@ -440,25 +439,23 @@ export function PlantDiagnostic({ language }: PlantDiagnosticProps) {
 
       {/* Analyzing State */}
       {analyzing && (
-        <Card className="p-10 shadow-2xl border-0 bg-white/95 backdrop-blur-sm max-w-md mx-auto">
-          <div className="flex flex-col items-center justify-center gap-6">
+        <Card className="glass-card p-10 max-w-md mx-auto">
+          <div className="flex flex-col items-center justify-center gap-8">
             <div className="relative">
-              <div className="w-24 h-24 bg-gradient-to-r from-primary to-accent rounded-full flex items-center justify-center shadow-lg">
-                <Loader2 className="h-12 w-12 text-white animate-spin" />
-              </div>
-              <div className="absolute -top-1 -right-1 bg-yellow-400 rounded-full p-1">
-                <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
+              <div className="w-32 h-32 bg-gradient-senegal rounded-[2.5rem] flex items-center justify-center shadow-[0_0_40px_rgba(22,101,52,0.4)] rotate-45 animate-pulse">
+                <div className="w-28 h-28 bg-[#fdfbf7] dark:bg-[#0a1a12] rounded-[2rem] flex items-center justify-center">
+                  <Loader2 className="h-12 w-12 text-primary animate-spin -rotate-45" />
+                </div>
               </div>
             </div>
-            <div className="text-center space-y-2">
-              <p className="text-xl font-bold text-foreground">{t.analyzing}</p>
-              <p className="text-sm text-muted-foreground">Analyse IA en cours...</p>
+            <div className="text-center space-y-3">
+              <p className="text-2xl font-black text-foreground">{t.analyzing}</p>
+              <p className="text-sm font-medium text-muted-foreground">Le cerveau AgriSen examine votre culture...</p>
             </div>
             <div className="w-full space-y-2">
-              <div className="w-full h-3 bg-muted rounded-full overflow-hidden shadow-inner">
-                <div className="h-full bg-gradient-to-r from-primary to-accent animate-pulse rounded-full" style={{ width: '70%' }} />
+              <div className="w-full h-4 bg-muted rounded-full overflow-hidden shadow-inner border border-white/20">
+                <div className="h-full bg-gradient-senegal animate-[pulse_1s_ease-in-out_infinite] rounded-full transition-all duration-1000" style={{ width: '75%' }} />
               </div>
-              <p className="text-xs text-center text-muted-foreground">Étape 2/3 : Analyse des caractéristiques</p>
             </div>
           </div>
         </Card>
@@ -469,52 +466,67 @@ export function PlantDiagnostic({ language }: PlantDiagnosticProps) {
         <div className="space-y-6 animate-in fade-in duration-700 max-w-2xl mx-auto">
           {/* If not agriculture: show a short message and don't proceed to detailed analysis */}
           {!result.agriculture ? (
-            <Card className="p-6 shadow-xl border-0 bg-gradient-to-br from-destructive/20 to-destructive/30 border-destructive/50">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-destructive rounded-full flex items-center justify-center shadow-lg">
-                  <AlertCircle className="h-7 w-7 text-white" />
+            <Card className="glass-card p-8 border-t-4 border-t-destructive">
+              <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+                <div className="w-20 h-20 bg-destructive/10 rounded-[2rem] flex items-center justify-center shadow-inner flex-shrink-0 rotate-12">
+                  <AlertCircle className="h-10 w-10 text-destructive" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-foreground mb-2">{t.notAgri}</h2>
-                  <p className="text-sm text-muted-foreground mb-2">L'image ne semble pas être liée à l'agriculture. Exemple de prédiction principale :</p>
-                  <p className="text-sm font-medium">{result.topLabels?.[0]?.className ?? '—'} — {(result.topLabels?.[0]?.probability * 100 || 0).toFixed(1)}%</p>
+                  <h2 className="text-3xl font-black text-foreground mb-3">{t.notAgri}</h2>
+                  <p className="text-sm font-medium text-muted-foreground mb-2">L'image ne semble pas être liée à l'agriculture. Exemple de prédiction principale :</p>
+                  <p className="text-base font-bold bg-destructive/10 text-destructive px-4 py-2 rounded-xl inline-block">
+                    {result.topLabels?.[0]?.className ?? '—'} — {(result.topLabels?.[0]?.probability * 100 || 0).toFixed(1)}%
+                  </p>
                 </div>
               </div>
             </Card>
           ) : (
             /* Agriculture-related: show full info */
-            <Card className="p-6 shadow-xl border-0 bg-gradient-to-br from-primary/20 to-primary/30 border-primary/50">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg">
-                  <CheckCircle2 className="h-7 w-7 text-white" />
+            <Card className="glass-card p-8 border-t-4 border-t-primary relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-6 opacity-10 pointer-events-none">
+                <CheckCircle2 className="w-48 h-48 text-primary" />
+              </div>
+              <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left mb-8 relative z-10">
+                <div className="w-20 h-20 bg-gradient-senegal rounded-[2rem] flex items-center justify-center shadow-[0_0_20px_rgba(22,101,52,0.4)] flex-shrink-0 -rotate-12">
+                  <CheckCircle2 className="h-10 w-10 text-white" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-foreground">{t.agriRelated}</h2>
-                  <p className="text-sm text-muted-foreground">Confiance: {result.confidence}%</p>
+                  <h2 className="text-3xl font-black text-foreground mb-2">{t.agriRelated}</h2>
+                  <div className="flex items-center justify-center sm:justify-start gap-2">
+                    <span className="text-sm font-bold text-muted-foreground">Confiance IA :</span>
+                    <Badge className="bg-primary/20 text-primary hover:bg-primary/30 text-sm px-3 py-1">
+                      {result.confidence}%
+                    </Badge>
+                  </div>
                 </div>
               </div>
 
-              <div className="bg-white/80 backdrop-blur-sm p-4 rounded-xl shadow-inner">
-                <p className="font-medium mb-2">{t.topPredictions}:</p>
-                <ul className="list-disc pl-5 space-y-1">
+              <div className="bg-white/40 dark:bg-black/20 backdrop-blur-md p-6 rounded-2xl shadow-inner border border-white/20 relative z-10">
+                <p className="font-bold text-lg mb-4 flex items-center gap-2 text-foreground">
+                  <ScanLine className="w-5 h-5 text-secondary" />
+                  {t.topPredictions}:
+                </p>
+                <div className="space-y-3">
                   {result.topLabels?.map((p: any, i: number) => (
-                    <li key={i}>{p.className} — {(p.probability * 100).toFixed(1)}%</li>
+                    <div key={i} className="flex items-center justify-between bg-white/50 dark:bg-black/40 p-3 rounded-xl border border-white/10">
+                      <span className="font-semibold text-foreground capitalize">{p.className}</span>
+                      <span className="font-bold text-primary">{(p.probability * 100).toFixed(1)}%</span>
+                    </div>
                   ))}
-                </ul>
+                </div>
               </div>
             </Card>
           )}
 
-          <div className="flex gap-4 justify-center">
+          <div className="flex justify-center mt-8">
             <Button
               onClick={() => {
                 setResult(null);
                 setCapturedImage(null);
               }}
-              className="bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-800 text-white shadow-lg hover:shadow-xl transition-all duration-200 px-8 py-3 rounded-full"
-              variant="outline"
+              className="bg-foreground text-background hover:bg-foreground/80 hover:scale-105 transition-all duration-300 px-8 py-6 rounded-full font-bold text-lg shadow-xl"
             >
-              <X className="h-5 w-5 mr-2" />
+              <X className="h-6 w-6 mr-2" />
               Nouvelle analyse
             </Button>
           </div>

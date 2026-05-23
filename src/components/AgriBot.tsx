@@ -120,9 +120,9 @@ export function AgriBot({ language }: AgriBotProps) {
     <div className="h-full flex flex-col p-4">
       {/* Header */}
       <div className="text-center mb-4">
-        <div className="flex items-center justify-center gap-2 mb-2">
-          <div className="w-12 h-12 rounded-full bg-gradient-primary flex items-center justify-center">
-            <Bot className="h-6 w-6 text-primary-foreground" />
+        <div className="flex items-center justify-center gap-3 mb-2">
+          <div className="w-14 h-14 rounded-2xl overflow-hidden shadow-xl ring-2 ring-primary/40 flex-shrink-0">
+            <img src="/agrisen-logo.png" alt="AgriBot" className="w-full h-full object-cover" />
           </div>
           <div className="text-left">
             <h1 className="text-xl font-bold text-foreground">{t.title}</h1>
